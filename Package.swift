@@ -27,7 +27,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/ml-explore/mlx-swift",
-            exact: "0.31.4"
+            exact: "0.33.0"
         ),
         .package(
             url: "https://github.com/apple/swift-nio.git",
