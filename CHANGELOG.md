@@ -43,6 +43,11 @@ All notable changes to SystemOne (formerly VonSwift) are documented here. The pr
 
 ### Fixed
 
+- d1-omni float16 on the CPU under macOS 27: every option after a batch's
+  first lost the scorer's bias, because Accelerate's BNNS (MLX's float16 CPU
+  matmul) adds the bias of a one-column product to its first row only. The
+  decision head now adds that bias after a plain matmul. float32 and the GPU
+  were never affected.
 - JEV: an over-long state is cut between characters. A token slice that
   ends inside a multi-byte character decodes to U+FFFD, which 0.3.0 left in
   the prompt.
