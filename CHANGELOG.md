@@ -6,6 +6,8 @@ All notable changes to SystemOne (formerly VonSwift) are documented here. The pr
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-01
+
 ### Fixed
 
 - d1-omni float16 on the CPU under macOS 27: every option after a batch's
@@ -301,7 +303,8 @@ against the Python reference at every stage.
 - Apache-2.0 with attribution in `THIRD_PARTY_NOTICES.md`. Model weights are
   user-generated via `tools/download_model.py` + `tools/convert_option_marker.py`.
 
-[Unreleased]: https://github.com/rchatham/SystemOne.swift/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/rchatham/SystemOne.swift/compare/0.3.1...HEAD
+[0.3.1]: https://github.com/rchatham/SystemOne.swift/releases/tag/0.3.1
 [0.3.0]: https://github.com/rchatham/SystemOne.swift/releases/tag/0.3.0
 [0.2.0]: https://github.com/rchatham/SystemOne.swift/releases/tag/0.2.0
 [0.1.0]: https://github.com/rchatham/SystemOne.swift/releases/tag/0.1.0
