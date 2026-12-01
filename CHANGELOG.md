@@ -28,13 +28,13 @@ All notable changes to SystemOne (formerly VonSwift) are documented here. The pr
   cannot read, such as a JEV score without six levels, now tells the client
   why. Every other handler error is still a bare 500.
 - **Breaking:** `JEVPrompt.render` is now `throws`. More than 16 choice
-  options throw `JEVError.tooManyOptions`, where 0.3.0 trapped on the label
+  options throw `JEVError.tooManyOptions`, where 0.3.x trapped on the label
   index.
 - **Breaking:** `JEVError` has two new cases, `tooManyOptions` and
   `pinnedFile`, so an exhaustive `switch` over it needs them.
 - JEV: `JEVConfiguration` rejects a `judge_config.json` with a non-null
   `softcap`, a `weights_mode` other than `unmerged`, or `slots.verbalizers`
-  that do not match the prompt's labels in slot order. 0.3.0 ignored all
+  that do not match the prompt's labels in slot order. 0.3.x ignored all
   three. autotrust/JEV-9B's own config passes.
 - JEV: with the default `artifacts: .jev9B`, a folder whose configs or
   tokenizer differ from the pinned snapshot no longer loads
@@ -43,14 +43,19 @@ All notable changes to SystemOne (formerly VonSwift) are documented here. The pr
 
 ### Fixed
 
+- JEV: an over-long state is cut between characters. A token slice that
+  ends inside a multi-byte character decodes to U+FFFD, which 0.3.x left in
+  the prompt.
+
+## [0.3.1] - 2026-12-01
+
+### Fixed
+
 - d1-omni float16 on the CPU under macOS 27: every option after a batch's
   first lost the scorer's bias, because Accelerate's BNNS (MLX's float16 CPU
   matmul) adds the bias of a one-column product to its first row only. The
   decision head now adds that bias after a plain matmul. float32 and the GPU
   were never affected.
-- JEV: an over-long state is cut between characters. A token slice that
-  ends inside a multi-byte character decodes to U+FFFD, which 0.3.0 left in
-  the prompt.
 
 ## [0.3.0] - 2026-11-16
 
@@ -339,7 +344,8 @@ against the Python reference at every stage.
 - Apache-2.0 with attribution in `THIRD_PARTY_NOTICES.md`. Model weights are
   user-generated via `tools/download_model.py` + `tools/convert_option_marker.py`.
 
-[Unreleased]: https://github.com/rchatham/SystemOne.swift/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/rchatham/SystemOne.swift/compare/0.3.1...HEAD
+[0.3.1]: https://github.com/rchatham/SystemOne.swift/releases/tag/0.3.1
 [0.3.0]: https://github.com/rchatham/SystemOne.swift/releases/tag/0.3.0
 [0.2.0]: https://github.com/rchatham/SystemOne.swift/releases/tag/0.2.0
 [0.1.0]: https://github.com/rchatham/SystemOne.swift/releases/tag/0.1.0
