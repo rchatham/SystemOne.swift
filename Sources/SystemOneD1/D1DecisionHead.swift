@@ -5,6 +5,7 @@
 import Foundation
 import MLX
 import MLXNN
+import SystemOne
 
 /// `encoder.py` `DecisionHead`: a question-type embedding, two pre-norm
 /// transformer layers over the text positions, and one shared MLP scoring the
@@ -59,7 +60,7 @@ final class D1DecisionHead {
             addMM(p["\(name).bias"]!, x, p["\(name).weight"]!.T)
         }
         func layerNorm(_ x: MLXArray, _ name: String) -> MLXArray {
-            MLXFast.layerNorm(x, weight: p["\(name).weight"]!, bias: p["\(name).bias"]!, eps: Self.normEpsilon)
+            MLXWorkarounds.layerNorm(x, weight: p["\(name).weight"]!, bias: p["\(name).bias"]!, eps: Self.normEpsilon)
         }
 
         let batch = text.dim(0)

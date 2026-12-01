@@ -515,7 +515,7 @@ public final class LFM2VLVision {
         }
         var hidden = input
         for layer in layers {
-            let normalized = MLXFast.layerNorm(hidden, weight: layer.norm1Weight, bias: layer.norm1Bias, eps: eps)
+            let normalized = MLXWorkarounds.layerNorm(hidden, weight: layer.norm1Weight, bias: layer.norm1Bias, eps: eps)
             let attended = MLXFast.scaledDotProductAttention(
                 queries: split(layer.query(normalized)),
                 keys: split(layer.key(normalized)),
@@ -524,10 +524,10 @@ public final class LFM2VLVision {
                 mask: nil
             )
             hidden = hidden + layer.output(attended.transposed(0, 2, 1, 3).reshaped(batch, length, -1))
-            let feedForwardInput = MLXFast.layerNorm(hidden, weight: layer.norm2Weight, bias: layer.norm2Bias, eps: eps)
+            let feedForwardInput = MLXWorkarounds.layerNorm(hidden, weight: layer.norm2Weight, bias: layer.norm2Bias, eps: eps)
             hidden = hidden + layer.contract(geluApproximate(layer.expand(feedForwardInput)))
         }
-        return MLXFast.layerNorm(hidden, weight: postNormWeight, bias: postNormBias, eps: eps)
+        return MLXWorkarounds.layerNorm(hidden, weight: postNormWeight, bias: postNormBias, eps: eps)
     }
 
     /// The 2 × 2 pixel unshuffle and the projector, `[views, rows/2 · columns/2, textHidden]`.
@@ -539,7 +539,7 @@ public final class LFM2VLVision {
             .reshaped(batch, width / factor, height / factor, channels * factor * factor).transposed(0, 2, 1, 3)
         var features = unshuffled
         if let norm = projectorNorm {
-            features = MLXFast.layerNorm(features, weight: norm.weight, bias: norm.bias, eps: 1e-5)
+            features = MLXWorkarounds.layerNorm(features, weight: norm.weight, bias: norm.bias, eps: 1e-5)
         }
         let projected = projectorContract(gelu(projectorExpand(features)))
         return projected.reshaped(batch, -1, projected.dim(-1))

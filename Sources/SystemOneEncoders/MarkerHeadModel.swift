@@ -242,7 +242,7 @@ final class MarkerHeadModel {
         var hidden = try encoder(paddedIDs(rows.map(\.ids), pad: pad), attention: EncoderAttention(lengths: lengths))
         hidden = hidden + typeEmbedding[MLXArray(rows.map { Int32($0.questionType) })].expandedDimensions(axis: 1)
         if let head { hidden = head(hidden, lengths: lengths) }
-        let markers = MLXFast.layerNorm(
+        let markers = MLXWorkarounds.layerNorm(
             gatherMarkers(hidden, rows: rows), weight: scorerNorm.weight, bias: scorerNorm.bias, eps: 1e-5
         )
         return splitLogits(scorerOutput(gelu(scorerDense(markers))).squeezed(axis: -1), rows: rows)

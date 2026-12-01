@@ -307,7 +307,7 @@ public final class LFM3AudioEncoder {
         let (bins, steps, channels) = (x.dim(1), x.dim(2), x.dim(3))
         let embedded = output(x.transposed(0, 2, 3, 1).reshaped(1, steps, channels * bins))
         let hidden = try trunk(embeddings: embedded, window: c.slidingWindow)[0]
-        let normalized = MLXFast.layerNorm(hidden, weight: projectorNormWeight, bias: projectorNormBias, eps: 1e-5)
+        let normalized = MLXWorkarounds.layerNorm(hidden, weight: projectorNormWeight, bias: projectorNormBias, eps: 1e-5)
         return projectorContract(Self.activated(projectorExpand(normalized), gelu))
     }
 

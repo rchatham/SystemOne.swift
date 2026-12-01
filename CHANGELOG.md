@@ -6,6 +6,16 @@ All notable changes to SystemOne (formerly VonSwift) are documented here. The pr
 
 ## [Unreleased]
 
+### Fixed
+
+- CPU runs no longer send layer norms to the GPU. MLX 0.31's CPU layer norm
+  runs one of its multiplies on the GPU (ml-explore/mlx#4659), so every layer
+  norm on a CPU device committed a Metal command buffer, and a busy GPU could
+  abort a CPU run with a Metal timeout. Every layer norm now goes through
+  `MLXWorkarounds.layerNorm`, which does the same arithmetic on the CPU alone.
+  CPU results are bit-for-bit the same and the GPU path is unchanged. The
+  stand-in goes away once the pin reaches mlx-swift 0.33.0.
+
 ## [0.3.0] - 2026-11-16
 
 ### Added

@@ -116,3 +116,39 @@ final class MLXQuantizationRuntimeTests: MLXRuntimeTestCase {
         }
     }
 }
+
+final class MLXWorkaroundsRuntimeTests: MLXRuntimeTestCase {
+    /// The stand-in must return MLX's own values and type for every mix of
+    /// input, weight and bias types, with and without a weight and a bias.
+    /// On a CPU run at mlx-swift 0.31.4 the MLX side of this comparison is
+    /// the one call left that reaches the GPU.
+    func testLayerNormMatchesMLXBitForBit() throws {
+        let width = 48
+        func values(_ count: Int, _ step: Float) -> [Float] {
+            (0 ..< count).map { sin(Float($0) * step) * 3 }
+        }
+        let types: [DType] = [.float16, .float32, .bfloat16]
+        try onDevice {
+            for inputType in types {
+                let x = MLXArray(values(5 * width, 0.37), [5, width]).asType(inputType)
+                for weightType in types {
+                    for biasType in types {
+                        let weight = MLXArray(values(width, 0.11), [width]).asType(weightType)
+                        let bias = MLXArray(values(width, 0.23), [width]).asType(biasType)
+                        let cases: [(MLXArray?, MLXArray?)] = [(weight, bias), (weight, nil), (nil, bias), (nil, nil)]
+                        for (w, b) in cases {
+                            let label = "\(inputType), weight \(w.map { "\($0.dtype)" } ?? "none"), bias \(b.map { "\($0.dtype)" } ?? "none")"
+                            let actual = MLXWorkarounds.layerNorm(x, weight: w, bias: b, eps: 1e-5)
+                            let expected = MLXFast.layerNorm(x, weight: w, bias: b, eps: 1e-5)
+                            XCTAssertEqual(actual.dtype, expected.dtype, label)
+                            XCTAssertEqual(
+                                actual.asType(.float32).asArray(Float.self),
+                                expected.asType(.float32).asArray(Float.self), label
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

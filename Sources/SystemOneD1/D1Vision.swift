@@ -212,7 +212,7 @@ final class D1Vision {
         }
         var hidden = input
         for layer in layers {
-            let normalized = MLXFast.layerNorm(hidden, weight: layer.norm1Weight, bias: layer.norm1Bias, eps: eps)
+            let normalized = MLXWorkarounds.layerNorm(hidden, weight: layer.norm1Weight, bias: layer.norm1Bias, eps: eps)
             let attended = MLXFast.scaledDotProductAttention(
                 queries: split(layer.query(normalized)),
                 keys: split(layer.key(normalized)),
@@ -221,10 +221,10 @@ final class D1Vision {
                 mask: nil
             )
             hidden = hidden + layer.output(attended.transposed(0, 2, 1, 3).reshaped(batch, length, -1))
-            let feedForwardInput = MLXFast.layerNorm(hidden, weight: layer.norm2Weight, bias: layer.norm2Bias, eps: eps)
+            let feedForwardInput = MLXWorkarounds.layerNorm(hidden, weight: layer.norm2Weight, bias: layer.norm2Bias, eps: eps)
             hidden = hidden + layer.contract(geluApproximate(layer.expand(feedForwardInput)))
         }
-        return MLXFast.layerNorm(hidden, weight: postNormWeight, bias: postNormBias, eps: eps)
+        return MLXWorkarounds.layerNorm(hidden, weight: postNormWeight, bias: postNormBias, eps: eps)
     }
 
     /// LFM2-VL's 2×2 pixel unshuffle and two-layer GELU MLP.
