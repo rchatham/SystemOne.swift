@@ -144,10 +144,14 @@ coefficient application) is not affected by batching.
 
 ## CPU benchmark note
 
-CPU benchmarks and CPU batch parity can trigger macOS's Metal watchdog on
-large or many-row batches because MLX CPU evaluation still goes through Metal
-command submission. CPU results are diagnostic only; GPU is the acceptance
-target. All reported numbers above are GPU.
+CPU benchmarks and CPU batch parity used to trigger macOS's Metal watchdog on
+large or many-row batches. The cause was MLX 0.31's CPU layer norm, which runs
+one of its multiplies on the GPU (ml-explore/mlx#4659), so every layer norm on
+a CPU device committed a Metal command buffer. `MLXWorkarounds.layerNorm` now
+does the same arithmetic on the CPU alone, and the production parity tests on
+the CPU commit no Metal work. The CPU benchmarks have not been re-run since.
+CPU results are diagnostic only; GPU is the acceptance target. All reported
+numbers above are GPU.
 
 ## Reproduction
 

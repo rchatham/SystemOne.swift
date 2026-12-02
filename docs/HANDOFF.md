@@ -351,8 +351,11 @@ for full tables):
 GPU batch model parity: max abs 7.05719×10⁻⁵ vs Python batch and
 4.386902×10⁻⁵ vs Swift sequential. Public engine rounded parity GPU passed.
 
-CPU benchmarks and CPU batch parity can trigger macOS's Metal watchdog;
-CPU is diagnostic only. GPU (Release Xcode, Metal) is the acceptance target.
+CPU benchmarks and CPU batch parity used to trigger macOS's Metal watchdog:
+MLX 0.31's CPU layer norm runs one multiply on the GPU (ml-explore/mlx#4659).
+`MLXWorkarounds.layerNorm` keeps layer norms on the CPU until the pin reaches
+mlx-swift 0.33.0, and CPU production parity now commits no Metal work. CPU is
+still diagnostic only. GPU (Release Xcode, Metal) is the acceptance target.
 
 ## Open questions / risks
 
@@ -365,8 +368,9 @@ CPU is diagnostic only. GPU (Release Xcode, Metal) is the acceptance target.
 - Phase 6 Codable remains a typed Swift interchange contract, not the raw HTTP
   decoder. Phase 7's `OrderedJSON`/`VonWireCodec` handles metadata-free wire
   order and a documented, bounded subset of Python/Pydantic coercions.
-- CPU benchmarks can hit the Metal watchdog; always use Release Xcode GPU for
-  acceptance.
+- New layer norms must call `MLXWorkarounds.layerNorm`; a direct
+  `MLXFast.layerNorm` puts GPU work back into CPU runs at mlx-swift 0.31.4.
+  Always use Release Xcode GPU for acceptance.
 - The ordered bounded JSON parser was upstreamed locally on JSON.swift feature
   branch `dddbe8b` but SystemOne retains its current parser until a remote
   release/tag exists.

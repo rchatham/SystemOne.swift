@@ -104,14 +104,14 @@ public final class VonOptionMarkerScorer {
             representations.ndim > 0 && representations.dim(-1) == Self.inputSize,
             "Von option representations must have a final dimension of 1024"
         )
-        var hidden = MLXFast.layerNorm(
+        var hidden = MLXWorkarounds.layerNorm(
             representations,
             weight: inputNormWeight,
             bias: inputNormBias,
             eps: Self.normEpsilon
         )
         hidden = gelu(dense(hidden))
-        hidden = MLXFast.layerNorm(
+        hidden = MLXWorkarounds.layerNorm(
             hidden,
             weight: normWeight,
             bias: normBias,

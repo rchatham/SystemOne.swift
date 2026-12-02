@@ -136,7 +136,7 @@ public final class VonModernBERT {
             type: .sliding
         )
 
-        var hidden = MLXFast.layerNorm(
+        var hidden = MLXWorkarounds.layerNorm(
             tokenEmbedding(ids),
             weight: embeddingNorm,
             eps: Self.normEpsilon
@@ -147,7 +147,7 @@ public final class VonModernBERT {
         for (index, layer) in layers.enumerated() {
             let attentionInput: MLXArray
             if let attentionNorm = layer.attentionNorm {
-                attentionInput = MLXFast.layerNorm(
+                attentionInput = MLXWorkarounds.layerNorm(
                     hidden,
                     weight: attentionNorm,
                     eps: Self.normEpsilon
@@ -192,7 +192,7 @@ public final class VonModernBERT {
                 .reshaped(batchSize, sequenceLength, Self.hiddenSize)
             hidden = hidden + layer.attentionOutput(attentionOutput)
 
-            let normalizedMLPInput = MLXFast.layerNorm(
+            let normalizedMLPInput = MLXWorkarounds.layerNorm(
                 hidden,
                 weight: layer.mlpNorm,
                 eps: Self.normEpsilon
@@ -206,7 +206,7 @@ public final class VonModernBERT {
             }
         }
 
-        hidden = MLXFast.layerNorm(hidden, weight: finalNorm, eps: Self.normEpsilon)
+        hidden = MLXWorkarounds.layerNorm(hidden, weight: finalNorm, eps: Self.normEpsilon)
         if captureHiddenStates {
             captured.append(hidden)
         }
