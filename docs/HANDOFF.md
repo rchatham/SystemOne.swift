@@ -122,7 +122,7 @@ inode must not be mutated or truncated while the file or any view is alive.
 ## Phase 4 ModernBERT backbone
 
 `VonModernBERT` is the exact 28-layer production encoder implemented with
-`mlx-swift` 0.31.4 (`MLX` + `MLXNN`, macOS 14 minimum). Initialization copies
+`mlx-swift` 0.33.0 (`MLX` + `MLXNN`, macOS 14 minimum). Initialization copies
 all float32 encoder tensors out of the Phase 3 mmap into MLX-owned arrays. The
 forward path implements the layer-zero norm exception, `[B,L,3,16,64]` QKV
 layout, nontraditional full-head RoPE at the two production bases, full
@@ -358,7 +358,7 @@ CPU is diagnostic only. GPU (Release Xcode, Metal) is the acceptance target.
 
 - `mlx-swift` runtime testing requires an Xcode-produced Metal library even for
   an explicitly selected CPU device; plain `swift test` cannot run opt-in model
-  parity directly with the upstream 0.31.4 package layout.
+  parity directly with the upstream 0.33.0 package layout.
 - The model and decision parity paths are float32-first. Precision/performance
   changes must retain the golden path and its mixed float32/double calibration
   boundary.

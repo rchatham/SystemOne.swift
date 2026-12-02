@@ -81,7 +81,7 @@ Pinned by `Package.swift` / `Package.resolved`:
 
 | Package | Version | License |
 |---|---|---|
-| ml-explore/mlx-swift | 0.31.4 | MIT |
+| ml-explore/mlx-swift | 0.33.0 | MIT |
 | huggingface/swift-transformers | 1.1.9 | Apache-2.0 |
 | apple/swift-nio | 2.84.0 | Apache-2.0 |
 | apple/swift-atomics | 1.3.1 | Apache-2.0 |

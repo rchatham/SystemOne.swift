@@ -40,6 +40,12 @@ All notable changes to SystemOne (formerly VonSwift) are documented here. The pr
   tokenizer differ from the pinned snapshot no longer loads
   (`JEVError.pinnedFile`). Pass `artifacts: nil` for a re-exported or
   fine-tuned folder.
+- `mlx-swift` moves from 0.31.4 to 0.33.0 (MLX 0.31.1 to 0.32.4), still pinned
+  exactly. A CPU run no longer submits GPU work: MLX 0.31's CPU `layerNorm`
+  ran one multiply on the default (GPU) stream, so every `MLXFast.layerNorm`
+  under `Device.withDefaultDevice(.cpu)` committed a Metal command buffer, and
+  under GPU load from other processes a CPU run could abort with a Metal
+  timeout.
 
 ### Fixed
 

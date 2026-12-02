@@ -158,7 +158,8 @@ Clef.
 - Hidden states and mask construction are internal. The public API returns
   only LM-head logits, so a slot readout or a non-causal plan cannot be
   expressed without forking it.
-- It requires mlx-swift 0.33, while this package pins 0.31.4 exactly.
+- It requires mlx-swift 0.33. This package pinned 0.31.4 when this was
+  written and now pins 0.33.0, so that gap is closed.
 
 Its `GatedDelta` Metal kernel, cache `copy()` and bidirectional-mask helper are
 still useful references. Ollama's MLX runner (`mlxrunner/model/{d1, d3, kev,
