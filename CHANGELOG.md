@@ -6,8 +6,46 @@ All notable changes to SystemOne (formerly VonSwift) are documented here. The pr
 
 ## [Unreleased]
 
+### Added
+
+- `RequestRejection`: an error that blames the request and carries a
+  `rejectionReason` safe to show the caller. `SystemOneEngineError` (invalid
+  questions, unsupported media, empty or duplicate criteria, keys and ids),
+  `JEVError.promptTooLong` and `.tooManyOptions`, and `D1PromptError`
+  conform.
+- JEV: `JEVArtifacts.files` pins the files beside the weights by size and
+  SHA-256, checked before anything is parsed (`JEVError.pinnedFile`).
+  `JEVArtifacts.jev9B` now pins every file the backend reads. It adds
+  `config.json`, the shard index, `adapter_config.json`, `judge_config.json`,
+  `calibration.json`, `tokenizer.json` and `tokenizer_config.json` to the
+  shards, the adapter and the head.
+
+### Changed
+
+- HTTP: `POST /v1/systemone` answers a handler error that is a
+  `RequestRejection` with 422 and its reason as `detail` (at most 1,024
+  characters), where it used to answer 500. A question the served model
+  cannot read, such as a JEV score without six levels, now tells the client
+  why. Every other handler error is still a bare 500.
+- **Breaking:** `JEVPrompt.render` is now `throws`. More than 16 choice
+  options throw `JEVError.tooManyOptions`, where 0.3.x trapped on the label
+  index.
+- **Breaking:** `JEVError` has two new cases, `tooManyOptions` and
+  `pinnedFile`, so an exhaustive `switch` over it needs them.
+- JEV: `JEVConfiguration` rejects a `judge_config.json` with a non-null
+  `softcap`, a `weights_mode` other than `unmerged`, or `slots.verbalizers`
+  that do not match the prompt's labels in slot order. 0.3.x ignored all
+  three. autotrust/JEV-9B's own config passes.
+- JEV: with the default `artifacts: .jev9B`, a folder whose configs or
+  tokenizer differ from the pinned snapshot no longer loads
+  (`JEVError.pinnedFile`). Pass `artifacts: nil` for a re-exported or
+  fine-tuned folder.
+
 ### Fixed
 
+- JEV: an over-long state is cut between characters. A token slice that
+  ends inside a multi-byte character decodes to U+FFFD, which 0.3.x left in
+  the prompt.
 - CPU runs no longer send layer norms to the GPU. MLX 0.31's CPU layer norm
   runs one of its multiplies on the GPU (ml-explore/mlx#4659), so every layer
   norm on a CPU device committed a Metal command buffer, and a busy GPU could
