@@ -6,6 +6,8 @@ All notable changes to SystemOne (formerly VonSwift) are documented here. The pr
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-09
+
 ### Added
 
 - `RequestRejection`: an error that blames the request and carries a
@@ -351,7 +353,8 @@ against the Python reference at every stage.
 - Apache-2.0 with attribution in `THIRD_PARTY_NOTICES.md`. Model weights are
   user-generated via `tools/download_model.py` + `tools/convert_option_marker.py`.
 
-[Unreleased]: https://github.com/rchatham/SystemOne.swift/compare/0.3.1...HEAD
+[Unreleased]: https://github.com/rchatham/SystemOne.swift/compare/0.4.0...HEAD
+[0.4.0]: https://github.com/rchatham/SystemOne.swift/releases/tag/0.4.0
 [0.3.1]: https://github.com/rchatham/SystemOne.swift/releases/tag/0.3.1
 [0.3.0]: https://github.com/rchatham/SystemOne.swift/releases/tag/0.3.0
 [0.2.0]: https://github.com/rchatham/SystemOne.swift/releases/tag/0.2.0
