@@ -34,7 +34,7 @@ final class D1Audio {
 
     private struct Norm {
         let weight: MLXArray, bias: MLXArray
-        func callAsFunction(_ x: MLXArray) -> MLXArray { MLXFast.layerNorm(x, weight: weight, bias: bias, eps: 1e-5) }
+        func callAsFunction(_ x: MLXArray) -> MLXArray { MLXWorkarounds.layerNorm(x, weight: weight, bias: bias, eps: 1e-5) }
     }
 
     private let configuration: D1Configuration.Audio

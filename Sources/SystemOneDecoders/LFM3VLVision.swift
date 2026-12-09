@@ -556,7 +556,7 @@ public final class LFM3VLVision {
             let feedForwardInput = MLXFast.rmsNorm(hidden, weight: layer.feedForwardNorm, eps: c.normEpsilon)
             hidden = hidden + layer.down(silu(layer.gate(feedForwardInput)) * layer.up(feedForwardInput))
         }
-        let normalizedPatches = MLXFast.layerNorm(
+        let normalizedPatches = MLXWorkarounds.layerNorm(
             hidden, weight: projectorNormWeight, bias: projectorNormBias, eps: c.projectorLayerNormEpsilon
         )
         let merged = normalizedPatches.reshaped(count / (m * m), c.hiddenSize * m * m)

@@ -24,7 +24,7 @@ public final class ModernBERTEncoder {
         let eps: Float
 
         func callAsFunction(_ x: MLXArray) -> MLXArray {
-            MLXFast.layerNorm(x, weight: weight, bias: bias, eps: eps)
+            MLXWorkarounds.layerNorm(x, weight: weight, bias: bias, eps: eps)
         }
     }
 

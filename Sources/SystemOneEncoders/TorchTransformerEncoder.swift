@@ -77,7 +77,7 @@ final class TorchTransformerEncoder {
         var hidden = x
         for layer in layers {
             func norm(_ value: MLXArray, _ parameters: (weight: MLXArray, bias: MLXArray)) -> MLXArray {
-                MLXFast.layerNorm(value, weight: parameters.weight, bias: parameters.bias, eps: 1e-5)
+                MLXWorkarounds.layerNorm(value, weight: parameters.weight, bias: parameters.bias, eps: 1e-5)
             }
             if normFirst {
                 hidden = hidden + attention(norm(hidden, layer.norm1), layer, mask: mask)

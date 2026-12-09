@@ -477,8 +477,11 @@ Metal-enabled Xcode test invocation without using ports 8000 or 8014.
    only when neither explicit criterion description is truthy.
 5. float32 everywhere first; consider fp16/bf16 later for speed, but parity
    tests must run in the same precision as the goldens.
-6. **CPU benchmarks** can trigger macOS's Metal watchdog on large batches;
-   CPU is diagnostic only. GPU (Release Xcode, Metal) is the acceptance target.
+6. **Layer norms** go through `MLXWorkarounds.layerNorm`, not
+   `MLXFast.layerNorm`: at mlx-swift 0.31.4 MLX's CPU layer norm runs one
+   multiply on the GPU, which is what tripped macOS's Metal watchdog in CPU
+   benchmarks. CPU is still diagnostic only. GPU (Release Xcode, Metal) is the
+   acceptance target.
 7. **Batch padding** in sliding-attention layers requires that padded queries
    see only themselves; the `row[query] == 0` guard prevents padding from
    bleeding into real marker representations.
